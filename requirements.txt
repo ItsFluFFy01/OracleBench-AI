@@ -8,4 +8,4 @@ pytest
 pyyaml
 sqlalchemy
 psycopg[binary]
-requests
+requestsmatplotlib

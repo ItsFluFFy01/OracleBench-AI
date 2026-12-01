@@ -1,5 +1,5 @@
-services:
-  # 1. Nœud local Hardhat (Blockchain EVM locale)
+﻿services:
+  # 1. NÅ“ud local Hardhat (Blockchain EVM locale)
   hardhat-node:
     image: oraclebench-hardhat:latest
     build:
@@ -17,7 +17,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # 2. Déployeur automatique du contrat OracleBench sur le nœud local
+  # 2. DÃ©ployeur automatique du contrat OracleBench sur le nÅ“ud local
   contract-deployer:
     image: oraclebench-hardhat:latest
     build:
@@ -61,7 +61,7 @@ services:
     networks:
       - oraclebench-network
 
-  # 4. Backend Flask (Personne B - IA, Détection d'anomalies, Réputation, Stockage)
+  # 4. Backend Flask (Personne B - IA, DÃ©tection d'anomalies, RÃ©putation, Stockage)
   backend:
     build:
       context: .
@@ -75,6 +75,9 @@ services:
       - BRIDGE_URL=http://bridge:3001
       - CHAIN_MIN_CONFIDENCE=0.7
       - CORS_ORIGINS=http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000
+      - EXPERIMENTS_SUMMARY_PATH=experiments/results/experiments_summary.json
+    volumes:
+      - ./experiments/results:/app/experiments/results
     depends_on:
       - bridge
     networks:
